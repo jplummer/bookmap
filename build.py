@@ -584,7 +584,7 @@ def generate_map_js(books_data, include_style_switcher=False, default_style='ali
             popupContent += `<p class="genre">${markerData.book.genre}</p>`;
         }
         
-        popupContent += `<h3>${markerData.book.title}</h3>`;
+        popupContent += `<h2>${markerData.book.title}</h2>`;
         
         if (markerData.book.author) {
             popupContent += `<p class="author">${markerData.book.author}</p>`;
@@ -811,6 +811,15 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }}
         
+        /* For screen readers; not shown */
+        h1 {{
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }}
+        
         #map {{
             width: 100%;
             height: 100vh;
@@ -850,7 +859,7 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
             font-style: italic;
         }}
         
-        .book-popup h3 {{
+        .book-popup h2 {{
             font-size: 16pt;
             margin: 0;
             color: #000;
@@ -1117,7 +1126,7 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
             margin-bottom: 0;
         }
         
-        .panel-section h3 {
+        .panel-section h2 {
             margin: 0 0 5px 0;
             font-size: 10px;
             color: #666;
@@ -1177,6 +1186,8 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
     </style>
 </head>
 <body>
+    <main>
+    <h1>Book Locations Map</h1>
     <div id="map"></div>"""
     
     # Add style chooser panel in preview mode
@@ -1241,14 +1252,14 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
             <p class="note">Preview only - not included in production</p>
             
             <div class="panel-section">
-                <h3>Pin Styles</h3>
+                <h2>Pin Styles</h2>
                 <div class="pin-grid">
 {pin_buttons_html.rstrip()}
                 </div>
             </div>
             
             <div class="panel-section">
-                <h3>Map Tiles</h3>
+                <h2>Map Tiles</h2>
                 <div class="style-grid">
 {buttons_html.rstrip()}
                 </div>
@@ -1258,6 +1269,7 @@ def generate_html(books_data, preview_mode=False, default_style='alidade_smooth'
     </div>"""
     
     html += f"""
+    </main>
     
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
