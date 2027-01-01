@@ -20,7 +20,7 @@ Static interactive map showing where reviewed books are set.
 
 ## Current Status
 
-✅ **READY TO DEPLOY** - Working and complete; not yet live on Erin's site (as of 2026-09-10)
+✅ **READY TO DEPLOY** - Working and complete; not yet live on the site (as of 2026-09-10)
 
 **Completed:**
 - 44 books with covers and review links in books.yaml
@@ -51,7 +51,7 @@ Static interactive map showing where reviewed books are set.
 ## Project Structure
 
 ```
-erindouglass-bookmap/
+bookmap/
 ├── books.yaml              # Input file - includes format docs
 ├── build.py                # Build script
 ├── enrich_books.py         # Utility to auto-fill metadata from APIs
@@ -111,7 +111,7 @@ erindouglass-bookmap/
 
 **Note:** The project is functional as-is. These are optional improvements:
 
-1. Register Erin's domain as a Stadia property, then deploy to Squarespace and
+1. Register the domain as a Stadia property, then deploy to Squarespace and
    verify embedding works. Without the property the watercolor tiles 401.
 2. Refine generic locations to be more specific where needed
 3. Fix `enrich_books.py` to emit Open Library cover URLs, matching the data
