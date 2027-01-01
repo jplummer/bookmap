@@ -42,7 +42,7 @@ below — it happens no matter how the map gets onto the page.
    tier covers noncommercial use).
 2. Open **Manage Properties**.
 3. Under **Authentication Configuration**, add your site's domain — the one
-   visitors see in the address bar, e.g. `erindouglass.com`.
+   visitors see in the address bar, e.g. `example.com`.
 4. If your site is also reachable at `www.`, add that too.
 
 No API key is involved anywhere in this project. The domain entry is the whole
